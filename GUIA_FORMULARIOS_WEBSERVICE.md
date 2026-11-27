@@ -402,6 +402,28 @@ Crie uma tabela com o ID exato **`TAB_HISTORICO`** e as seguintes colunas:
 
 ---
 
+## 17. Validação Completa de Formulário com Envio Automático (SendEntry)
+
+* **Rota Principal (Botão):** `POST /validar_e_enviar`
+* **Objetivo:** O botão de validação final da OS. Analisa todos os campos críticos e faixas de medição:
+  * **Se houver erro ou campo faltante:** Não envia a tarefa, devolve `<Value>0</Value>`, exibe pop-up na tela apontando linha por linha **o que está errado** e preenche o campo `PENDENCIAS_VALIDACAO`. O formulário continua aberto para correção.
+  * **Se tudo estiver 100% correto:** Devolve `<Value>1</Value>` e a tag `<Action>SendEntry</Action>`, fazendo o aplicativo OfficeTrack **fechar e transmitir a OS automaticamente**!
+
+### Estrutura do Formulário no OfficeTrack:
+
+| Tipo de Campo | Rótulo (Label) | ID do Campo (Exato) | Visível? | Regra Validada |
+| :--- | :--- | :--- | :---: | :--- |
+| **Texto** | Nome do Cliente | `CLIENTE` | Sim | Obrigatório |
+| **Texto** | CPF ou CNPJ | `DOCUMENTO` | Sim | Deve ter 11 (CPF) ou 14 dígitos (CNPJ) |
+| **Área de Texto** | Serviço Executado | `SERVICO_EXECUTADO` | Sim | Obrigatório (mínimo 10 caracteres) |
+| **Número / Decimal** | Pressão Operacional (bar) | `PRESSAO` | Sim | Deve estar entre `2.0` e `10.0` bar |
+| **Número / Decimal** | Temperatura (°C) | `TEMPERATURA` | Sim | Não pode ultrapassar `65.0` °C |
+| **Web Service Call** | 🚀 Validar e Concluir OS | `BTN_CONCLUIR_OS` | Sim | **Ação:** Preencher Form • Rota: `POST /validar_e_enviar` |
+| **Texto** | Status da Validação | `STATUS_VALIDACAO` | Sim | Recebe `VALIDADO` ou `PENDENTE` |
+| **Área de Texto** | Pendências Apontadas | `PENDENCIAS_VALIDACAO` | Sim/Não | Lista detalhada dos itens com inconformidade |
+
+---
+
 ## 💡 Dicas de Boas Práticas no OfficeTrack
 
 1. **Maiúsculas e Minúsculas:** Os IDs no criador de formulários do OfficeTrack são sensíveis ao caso em algumas versões. Recomendamos criar os IDs exatamente como constam neste guia (em maiúsculas).
