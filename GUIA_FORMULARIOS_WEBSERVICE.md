@@ -384,6 +384,24 @@ Crie uma tabela com o ID exato **`TAB_HISTORICO`** e as seguintes colunas:
 
 ---
 
+## 16. Seleção de Itens / Lista Suspensa Dinâmica (Value Selection)
+
+* **Rota Principal (Botão):** `POST /selecionar_item_lista`
+* **Objetivo:** O botão de Web Service Call atua como um **campo de lista dinâmico**. Ao tocar no botão, o OfficeTrack abre um pop-up nativo com as opções carregadas do servidor (com filtro inteligente por categoria se preenchida). O item selecionado pelo operador fica gravado no próprio campo do botão!
+
+### Estrutura do Formulário no OfficeTrack:
+
+| Tipo de Campo | Rótulo (Label) | ID do Campo (Exato) | Visível? | Função |
+| :--- | :--- | :--- | :---: | :--- |
+| **Lista de Seleção (Opcional)** | Categoria / Setor | `CATEGORIA` | Sim | Opções: `CLIMATIZACAO`, `ELETRICA`, `HIDRAULICA`, `SERVICOS` (filtra as opções) |
+| **Texto (Opcional)** | Buscar Item | `FILTRO` | Sim | Palavra-chave para filtrar a lista |
+| **Web Service Call** | Selecionar Produto / Peça | `BTN_SELECIONAR_ITEM` | Sim | **Tipo: Value Selection** • Rota: `POST /selecionar_item_lista` |
+
+> [!TIP]
+> **Configuração no Form Designer:** No controle do tipo **Web Service Call**, em vez de escolher a ação "Preencher Formulário", escolha a modalidade **"Value Selection"** (ou "Seleção de Valor"). O valor (`Value`) e o texto (`Text`) selecionados pelo operador serão atribuídos ao próprio campo ou exibidos na OS!
+
+---
+
 ## 💡 Dicas de Boas Práticas no OfficeTrack
 
 1. **Maiúsculas e Minúsculas:** Os IDs no criador de formulários do OfficeTrack são sensíveis ao caso em algumas versões. Recomendamos criar os IDs exatamente como constam neste guia (em maiúsculas).

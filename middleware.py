@@ -73,6 +73,7 @@ from apps.validar_cracha import (
     api_validar_scanner,
     finalizar_scanner_cracha,
 )
+from apps.selecionar_item_lista import selecionar_item_lista
 
 
 load_dotenv()
@@ -152,6 +153,7 @@ app.add_url_rule("/iniciar_scanner_cracha", methods=['POST'], view_func=iniciar_
 app.add_url_rule("/scanner_cracha/<tx_id>", methods=['GET'], view_func=tela_scanner_cracha)
 app.add_url_rule("/api/scanner_cracha/<tx_id>/validar", methods=['POST'], view_func=api_validar_scanner)
 app.add_url_rule("/finalizar_scanner_cracha/<tx_id>", methods=['POST', 'GET'], view_func=finalizar_scanner_cracha)
+app.add_url_rule("/selecionar_item_lista", methods=['POST', 'GET'], view_func=selecionar_item_lista)
 
 if __name__ == '__main__':
     app.run(debug=True, host='0.0.0.0', port=5001)
